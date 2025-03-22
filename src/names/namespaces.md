@@ -110,9 +110,8 @@ r[names.namespaces.sub-namespaces]
 ## Sub-namespaces
 
 r[names.namespaces.sub-namespaces.intro]
-The macro namespace is split into two sub-namespaces: one for [bang-style macros] and one for [attributes].
-When an attribute is resolved, any bang-style macros in scope will be ignored.
-And conversely resolving a bang-style macro will ignore attribute macros in scope.
+The macro namespace is split into three sub-namespaces: [bang-style macros], [attributes], and [derives].
+When a macro from one sub-namespace is resolved, any macros from other sub-namespaces in scope will be ignored.
 This prevents one style from shadowing another.
 
 For example, the [`cfg` attribute] and the [`cfg` macro] are two different entities with the same name in the macro namespace, but they can still be used in their respective context.
@@ -136,6 +135,7 @@ It is still an error for a [`use` import] to shadow another macro, regardless of
 [Associated type declarations]: ../items/associated-items.md#associated-types
 [Attribute macros]: ../procedural-macros.md#attribute-macros
 [attributes]: ../attributes.md
+[derives]: ../attributes/derive.md
 [bang-style macros]: ../macros.md
 [Block labels]: ../expressions/loop-expr.md#labelled-block-expressions
 [boolean]: ../types/boolean.md
